@@ -180,4 +180,4 @@ SC.routes['/login'] = async () => {
   });
 };
 SC.actions['au-mode'] = (el) => { AU.mode = el.dataset.mode; return SC.route(); };
-SC.actions['au-demo'] = async () => { await SC.api('POST', '/api/auth/login', { email: 'demo@smartcourt.id', password: 'demo1234' }); await SC.refreshMe(); SC.toast('Masuk sebagai Raka (akun demo)'); location.hash = '#' + (SC.query.next || '/sparring'); };
+SC.actions['au-demo'] = async () => { await SC.api('POST', '/api/auth/login', { email: 'demo@smartcourt.id', password: 'demo1234' }); await SC.refreshMe(); SC.toast('Masuk sebagai Naufal (akun demo)'); location.hash = '#' + (SC.query.next || '/sparring'); };

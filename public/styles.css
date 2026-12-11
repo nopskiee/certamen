@@ -1,7 +1,13 @@
+/* San Francisco (font sistem Apple) dipakai di perangkat Apple. Di Windows/Android dipakai Inter (lisensi OFL, disalin lokal) yang rupanya sangat mirip. */
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("/vendor/fonts/inter-latin-ext-wght-normal.woff2") format("woff2-variations"); unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF; }
+@font-face { font-family: "Inter"; font-style: normal; font-weight: 100 900; font-display: swap; src: url("/vendor/fonts/inter-latin-wght-normal.woff2") format("woff2-variations"); unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD; }
 /* ===== Token tema ===== */
+/* Perangkat Apple (kelas .apple dipasang oleh theme-init.js) memakai San Francisco asli. */
+html.apple { --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Inter", system-ui, sans-serif; }
 :root {
-  --mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  --font: "Geist", "Archivo", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font: "Inter", system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: var(--font);
+  --code: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
   --r: 8px; --r-sm: 6px; --max: 1180px;
   --ease-out: cubic-bezier(.23, 1, .32, 1); /* ease-out kuat untuk respons UI */
 }
@@ -11,6 +17,7 @@
   --text: #F4F3F0; --muted: #a3a19b; --accent: #6B9BFF; --on-accent: #111111; --accent-soft: rgba(107,155,255,.14);
   --accent-2: #E8D5C4; --good: #5be38a; --bad: #ff6b7a; --warn: #ffc04d; --shadow: 0 14px 40px rgba(0,0,0,.45);
   --pt-hi: #5be38a; --pt-mid: #ffb347; --pt-lo: #a3a19b; --on-pt: #111111; --scroll: #333;
+  --bar-skill: #83D7EA; --bar-fair: #4688BD; --bar-dist: #F0EFE0; --bar-track: #232323; --bar-edge: transparent;
   --glow: none;
 }
 [data-theme="light"] {
@@ -19,6 +26,7 @@
   --text: #131313; --muted: #5e5c57; --accent: #1D4ED8; --on-accent: #ffffff; --accent-soft: rgba(29,78,216,.09);
   --accent-2: #131313; --good: #087a3f; --bad: #cf2a3d; --warn: #8a5200; --shadow: 0 10px 30px rgba(19,19,19,.08);
   --pt-hi: #0b7a41; --pt-mid: #a84300; --pt-lo: #5e5c57; --on-pt: #ffffff; --scroll: #c9c7c0;
+  --bar-skill: #304B8E; --bar-fair: #4688BD; --bar-dist: #83D7EA; --bar-track: #E4E7EE; --bar-edge: rgba(48,75,142,.35);
   --glow: none;
 }
 
@@ -33,9 +41,9 @@ a:hover { text-decoration: underline; }
 ::selection { background: var(--accent); color: var(--on-accent); }
 input, textarea { caret-color: var(--accent); }
 html { scrollbar-color: var(--scroll) transparent; }
-h1, h2, h3, h4 { line-height: 1.15; margin: 0; letter-spacing: -.035em; text-wrap: balance; }
-h1 { font-size: clamp(2.3rem, 6vw, 4rem); font-weight: 400; letter-spacing: -.045em; line-height: 1.05; }
-h2 { font-size: clamp(1.5rem, 3.2vw, 2.1rem); font-weight: 400; }
+h1, h2, h3, h4 { line-height: 1.2; margin: 0; letter-spacing: -.02em; text-wrap: balance; }
+h1 { font-size: clamp(2rem, 5.2vw, 3.4rem); font-weight: 500; letter-spacing: -.03em; line-height: 1.1; }
+h2 { font-size: clamp(1.4rem, 3vw, 1.95rem); font-weight: 500; }
 h3 { font-size: 1.08rem; font-weight: 700; }
 p { margin: 0; }
 .wrap { width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: 20px; }
@@ -173,9 +181,12 @@ input[type="checkbox"], input[type="radio"] { width: auto; min-height: 0; accent
 .section > p.sub { color: var(--muted); margin-bottom: 20px; max-width: 70ch; }
 .weights { display: grid; gap: 14px; }
 .wbar { display: grid; grid-template-columns: 110px 1fr 48px; gap: 12px; align-items: center; font-weight: 650; }
-.wbar .track { height: 8px; background: var(--card-2); border-radius: 2px; overflow: hidden; }
-.wbar .fill { height: 100%; border-radius: 2px; }
-.formula { font-family: var(--mono); font-size: .82rem; background: var(--bg-2); padding: 12px 14px; border-radius: 6px; border: 1px solid var(--line); overflow-x: auto; color: var(--muted); white-space: pre; }
+.wbar .track { height: 8px; background: var(--bar-track); border-radius: 2px; overflow: hidden; }
+.wbar .fill { height: 100%; border-radius: 2px; box-shadow: inset 0 0 0 1px var(--bar-edge); }
+.wbar .fill.skill { background: var(--bar-skill); }
+.wbar .fill.fair { background: var(--bar-fair); }
+.wbar .fill.dist { background: var(--bar-dist); }
+.formula { font-family: var(--code); font-size: .82rem; background: var(--bg-2); padding: 12px 14px; border-radius: 6px; border: 1px solid var(--line); overflow-x: auto; color: var(--muted); white-space: pre; }
 .sport-tiles { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
 @media (max-width: 760px) { .sport-tiles { grid-template-columns: repeat(2, 1fr); } }
 .sport-tile { text-align: center; padding: 22px 10px; color: var(--text); }

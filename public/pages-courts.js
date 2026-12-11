@@ -25,9 +25,9 @@ SC.routes['/'] = async () => {
     <p class="sub">Setiap calon lawan diberi skor kecocokan 0–100 dari tiga hal. Semua angkanya transparan — kamu bisa lihat rinciannya di setiap kartu hasil.</p>
     <div style="max-width:640px">
       <div class="card"><div class="weights">
-        <div class="wbar"><span>Skill (Elo)</span><div class="track"><div class="fill" style="width:${w.skill}%;background:var(--accent)"></div></div><b class="num">${w.skill}%</b></div>
-        <div class="wbar"><span>Fair play</span><div class="track"><div class="fill" style="width:${w.fair}%;background:var(--good)"></div></div><b class="num">${w.fair}%</b></div>
-        <div class="wbar"><span>Jarak</span><div class="track"><div class="fill" style="width:${w.near}%;background:var(--accent-2)"></div></div><b class="num">${w.near}%</b></div>
+        <div class="wbar"><span>Skill (Elo)</span><div class="track"><div class="fill skill" style="width:${w.skill}%"></div></div><b class="num">${w.skill}%</b></div>
+        <div class="wbar"><span>Fair play</span><div class="track"><div class="fill fair" style="width:${w.fair}%"></div></div><b class="num">${w.fair}%</b></div>
+        <div class="wbar"><span>Jarak</span><div class="track"><div class="fill dist" style="width:${w.near}%"></div></div><b class="num">${w.near}%</b></div>
       </div><p class="muted small" style="margin-top:16px">Lawan wajib punya waktu luang yang beririsan denganmu dan berada dalam radius yang kamu tentukan.</p></div>
     </div>
   </section>
