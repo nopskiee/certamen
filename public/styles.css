@@ -137,7 +137,7 @@ input[type="checkbox"], input[type="radio"] { width: auto; min-height: 0; accent
 .av.lg { width: 76px; height: 76px; border-radius: 22px; font-size: 1.7rem; }
 .tier { font-size: .72rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; padding: 2px 9px; border-radius: 6px; background: var(--card-2); color: var(--text); border: 1px solid var(--line); }
 .tier.t-Pro, .tier.t-Elite { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
-.tier.t-Semi-Pro { color: var(--accent-2); }
+.tier.t-Semi-Pro { color: var(--pt-mid); }
 
 /* ===== Hero ===== */
 .hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 36px; align-items: center; padding-block: 18px 36px; }
