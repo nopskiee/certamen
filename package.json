@@ -1,7 +1,7 @@
 {
-  "name": "smartcourt",
+  "name": "certamen",
   "version": "1.0.0",
-  "description": "Smart Court & Sparring Matchmaker — pemesanan lapangan olahraga + pencari lawan sparring berbasis rating Elo, fair play, dan jarak.",
+  "description": "Court & Sparring Matchmaker — pemesanan lapangan olahraga + pencari lawan sparring berbasis rating Elo, fair play, dan jarak.",
   "main": "server.js",
   "private": true,
   "engines": { "node": ">=22.13" },

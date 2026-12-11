@@ -1,4 +1,4 @@
-# SmartCourt — Design (diturunkan dari `public/styles.css`)
+# Certamen — Design (diturunkan dari `public/styles.css`)
 
 ## Tipografi
 Geist (variabel, 300-700). Judul bobot 400, ukuran besar, letter-spacing -.035 sampai -.045em, `text-wrap: balance`. Tubuh teks bobot 400-600. Angka memakai `.num` (tabular-nums). H1 `clamp(2.3rem, 6vw, 4rem)`.

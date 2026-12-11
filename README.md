@@ -1,4 +1,4 @@
-# SmartCourt — Smart Court & Sparring Matchmaker
+# Certamen — Court & Sparring Matchmaker
 
 Website full-stack untuk **memesan lapangan olahraga** dan **mencari lawan sparring** berdasarkan
 rating Elo, riwayat fair play, dan lokasi terdekat. Multi-olahraga (badminton, futsal, padel, tenis, basket),

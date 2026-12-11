@@ -167,7 +167,7 @@ const PORT = Number(process.env.PORT) || 3000;
 if (require.main === module) {
   server.listen(PORT, () => {
     const n = nowWIB();
-    console.log(`SmartCourt berjalan di http://localhost:${PORT}  (WIB ${n.date} ${String(n.hour).padStart(2, '0')}:00)`);
+    console.log(`Certamen berjalan di http://localhost:${PORT}  (WIB ${n.date} ${String(n.hour).padStart(2, '0')}:00)`);
     console.log('Akun demo: demo@smartcourt.id / demo1234');
   });
 }

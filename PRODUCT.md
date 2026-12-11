@@ -1,4 +1,4 @@
-# SmartCourt — Product
+# Certamen — Product
 
 **Register:** product (aplikasi, bukan landing page pemasaran).
 
