@@ -144,6 +144,21 @@ const ok = (name) => { passed++; console.log('  ✓ ' + name); };
   const form = await fetch(base + '/api/auth/login', { method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' }, body: 'email=a' });
   assert.equal(form.status, 415); ok('POST non-JSON ditolak (CSRF)');
 
+  // --- tantangan kedaluwarsa ---
+  {
+    const D = require('../lib/domain'), { q } = require('../lib/db');
+    const ua = D.login('a@test.id', 'rahasia123'), uc = D.login('c@test.id', 'rahasia123');
+    const day = addDays(meta.today, 5);
+    const rid = D.createRequest(uc, { sport: 'badminton', date: day, from: 18, to: 21 });
+    const mid = D.createChallenge(ua, { request_id: rid, court_id: 1, start_hour: 18, hours: 1 });
+    assert.equal(D.expireStaleChallenges(), 0); // belum lewat → tidak disentuh
+    q.run('UPDATE matches SET date=? WHERE id=?', addDays(meta.today, -2), mid);
+    assert.equal(D.expireStaleChallenges(), 1);
+    assert.equal(q.get('SELECT status FROM matches WHERE id=?', mid).status, 'declined');
+    assert.equal(q.get('SELECT COUNT(*) n FROM slots WHERE booking_id=(SELECT booking_id FROM matches WHERE id=?)', mid).n, 0);
+    assert.equal(q.get('SELECT status FROM requests WHERE id=?', rid).status, 'cancelled'); ok('tantangan pending kedaluwarsa dilepas');
+  }
+
   console.log(`\nSemua ${passed} pemeriksaan lolos.`);
   server.close(); process.exit(0);
 })().catch((e) => { console.error('\nGAGAL:', e); process.exit(1); });

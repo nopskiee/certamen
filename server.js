@@ -7,8 +7,9 @@ const { seedStatic, refreshDynamic } = require('./lib/seed');
 const { HttpError, nowWIB, int } = require('./lib/util');
 
 seedStatic();
-refreshDynamic();
-setInterval(refreshDynamic, 60 * 60 * 1000).unref();
+const tick = () => { refreshDynamic(); require('./lib/domain').expireStaleChallenges(); };
+tick();
+setInterval(tick, 60 * 60 * 1000).unref();
 
 const PUBLIC = path.join(__dirname, 'public');
 const MIME = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
