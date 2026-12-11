@@ -14,7 +14,7 @@ SC.routes['/'] = async () => {
       <p class="stats"><b class="num">${m.stats.venues}</b> venue · <b class="num">${m.stats.courts}</b> lapangan · <b class="num">${m.stats.players}</b> pemain · <b class="num">${m.stats.open}</b> sparring terbuka</p>
     </div>
     <div class="hero-art" aria-hidden="true">
-      ${SC.athletes()}
+      <img class="athletes" src="/athletes.png" alt="" width="560" height="803">
       <div class="float f1"><span class="tag">Contoh hasil pencarian</span>
         <div class="mini-row"><span class="av" style="background:hsl(190 52% 29%)">NP</span><div style="flex:1"><b>Nadia P.</b> <span class="tier">Amatir</span><div class="muted small">Elo 1215 · 2,1 km · Fair play 96</div></div><div style="text-align:right"><b class="hl num" style="font-size:1.6rem">92</b><div class="muted small">kecocokan</div></div></div></div>
       <div class="float f2"><span class="tag">Peluang menang</span><div class="wp" style="margin-top:8px"><div class="wp-track"><div class="wp-fill" style="width:56%"></div><div class="wp-mid"></div></div><div class="wp-lbl"><b style="color:var(--text)">56%</b><span>seimbang</span></div></div></div>
