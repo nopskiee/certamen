@@ -108,7 +108,7 @@ SC.modal = ({ title, body, actions = [], onOpen }) => {
   const prev = document.activeElement;
   const ov = document.createElement('div');
   ov.className = 'overlay';
-  ov.innerHTML = `<div class="modal" role="dialog" aria-modal="true" aria-labelledby="m-title"><header><h2 id="m-title" style="font-size:1.3rem">${esc(title)}</h2><button class="x" type="button" aria-label="Tutup" data-close>&times;</button></header><div class="m-body">${body}</div><div class="err" id="m-err" role="alert"></div><footer></footer></div>`;
+  ov.innerHTML = `<div class="modal" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="m-title"><header><h2 id="m-title" style="font-size:1.3rem">${esc(title)}</h2><button class="x" type="button" aria-label="Tutup" data-close>&times;</button></header><div class="m-body">${body}</div><div class="err" id="m-err" role="alert"></div><footer></footer></div>`;
   const box = $('.modal', ov), foot = $('footer', ov);
   const close = () => { ov.remove(); document.removeEventListener('keydown', onKey); if (prev && prev.focus) prev.focus(); };
   const setErr = (m) => { $('#m-err', ov).textContent = m || ''; };
@@ -165,7 +165,7 @@ SC.route = async () => {
   const key = Object.keys(SC.routes).find((k) => k === path || (k.endsWith('/*') && path.startsWith(k.slice(0, -1))));
   const token = (SC.routeToken = (SC.routeToken || 0) + 1);
   SC.view('<div class="empty">Memuat…</div>');
-  window.scrollTo(0, 0);
+  SC.lenis ? SC.lenis.scrollTo(0, { immediate: true }) : window.scrollTo(0, 0);
   try {
     if (!key) { SC.view(SC.empty('Halaman tidak ditemukan', 'Alamat yang kamu buka tidak ada.', '<a class="btn primary" href="#/">Ke beranda</a>')); return; }
     await SC.routes[key](path);

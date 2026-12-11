@@ -22,7 +22,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: auto; }
 html { background: var(--bg); }
 body { margin: 0; font-family: var(--font); background-color: transparent; background-image: var(--glow); background-repeat: no-repeat; background-attachment: fixed; color: var(--text); line-height: 1.5; -webkit-font-smoothing: antialiased; min-height: 100vh; display: flex; flex-direction: column; }
 main { flex: 1; padding-top: 28px; padding-bottom: 80px; }

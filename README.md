@@ -42,7 +42,7 @@ server.js        HTTP server + router + keamanan dasar (cookie HttpOnly, cek Ori
 lib/domain.js    logika bisnis (booking, matchmaking, alur pertandingan, Elo, fair play)
 lib/elo.js       rumus Elo   · lib/seed.js data awal & penyegaran harian · lib/db.js skema SQLite
 public/          SPA vanilla JS (core, pages-*, motion.js, styles.css)
-public/vendor/   GSAP 3.15 + ScrollTrigger (salinan dist dari paket npm `gsap`, lisensi "no charge"; tanpa npm install)
+public/vendor/   GSAP 3.15 + ScrollTrigger (lisensi "no charge") dan Lenis 1.3 (MIT) — salinan dist dari paket npm; tanpa npm install
 test/api.test.js tes alur penuh
 ```
 

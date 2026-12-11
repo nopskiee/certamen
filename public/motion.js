@@ -5,6 +5,14 @@
   if (typeof gsap === 'undefined') return;
   gsap.registerPlugin(ScrollTrigger);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  // Scroll halus Lenis, disinkronkan dengan ticker GSAP agar ScrollTrigger akurat.
+  if (typeof Lenis !== 'undefined' && !reduce.matches) {
+    SC.lenis = new Lenis({ lerp: .1, smoothWheel: true });
+    SC.lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add((t) => SC.lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+  }
+
   const REVEAL = '#main .page-head, #main .section, #main .venue, #main .mcard, #main .card.flat, #main .how li, #main table';
 
   SC.motion = () => {
