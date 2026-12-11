@@ -15,7 +15,7 @@
   color-scheme: light;
   --bg: #F7F9FC; --bg-2: #eef2f9; --card: #ffffff; --card-2: #f1f4fa; --line: #dfe5ef;
   --text: #101828; --muted: #536380; --accent: #1E4FD8; --on-accent: #ffffff; --accent-soft: rgba(30,79,216,.09);
-  --accent-2: #E5620A; --good: #0b8a4a; --bad: #cf2a3d; --warn: #9a5b00; --shadow: 0 10px 30px rgba(16,24,40,.09);
+  --accent-2: #E5620A; --good: #087a3f; --bad: #cf2a3d; --warn: #9a5b00; --shadow: 0 10px 30px rgba(16,24,40,.09);
   --pt-hi: #0b7a41; --pt-mid: #b84a00; --pt-lo: #536380; --on-pt: #ffffff; --scroll: #c5cfdf;
   --glow: radial-gradient(60% 50% at 85% 0%, rgba(30,79,216,.10), transparent 70%), radial-gradient(50% 40% at 0% 15%, rgba(255,122,26,.10), transparent 70%);
 }
@@ -292,6 +292,7 @@ th { font-size: .76rem; text-transform: uppercase; letter-spacing: .06em; color:
 tr.me td { background: var(--accent-soft); font-weight: 700; }
 td.rk { font-weight: 850; width: 56px; font-variant-numeric: tabular-nums; }
 .medal-1 { color: #e6b422; } .medal-2 { color: #a9b4c4; } .medal-3 { color: #c8794a; }
+[data-theme="light"] .medal-1 { color: #8a6500; } [data-theme="light"] .medal-2 { color: #55627a; } [data-theme="light"] .medal-3 { color: #9a4f1f; }
 
 /* ===== Profil ===== */
 .prof-head { display: flex; gap: 22px; align-items: center; flex-wrap: wrap; margin-bottom: 22px; }

@@ -33,7 +33,7 @@ const ICONS = {
 SC.ico = (name, cls = '') => `<svg class="ico ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name] || ''}</svg>`;
 
 // ---------- komponen kecil ----------
-SC.avatar = (u, cls = '') => `<span class="av ${cls}" style="background:hsl(${(u.id * 47) % 360} 52% 36%)" aria-hidden="true">${esc(initials(u.name))}</span>`;
+SC.avatar = (u, cls = '') => `<span class="av ${cls}" style="background:hsl(${(u.id * 47) % 360} 52% 29%)" aria-hidden="true">${esc(initials(u.name))}</span>`;
 SC.tier = (t) => `<span class="tier t-${esc(t)}">${esc(t)}</span>`;
 SC.fairClass = (s) => (s >= 78 ? 'fp-good' : s >= 62 ? 'fp-ok' : 'fp-bad');
 SC.fairBadge = (f) => `<span class="fp-score ${SC.fairClass(f.score)}" title="Skor fair play dari ${f.n} penilaian"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3 8-7 10-4-2-7-5-7-10V6l7-3z"/>${f.score >= 62 ? '<path d="M9 12l2 2 4-4"/>' : '<path d="M12 8v5M12 16.5v.01"/>'}</svg><span class="num">${f.score}</span> <span style="font-weight:650">${esc(f.label)}</span></span>`;
