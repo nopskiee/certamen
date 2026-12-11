@@ -123,6 +123,7 @@ input[type="checkbox"], input[type="radio"] { width: auto; min-height: 0; accent
 .card { background: var(--card); border: 1px solid var(--line); border-radius: var(--r); padding: 20px; box-shadow: none; }
 .card.flat { box-shadow: none; }
 .grid { display: grid; gap: 16px; }
+.grid > * { min-width: 0; }
 .g2 { grid-template-columns: repeat(2, 1fr); } .g3 { grid-template-columns: repeat(3, 1fr); } .g4 { grid-template-columns: repeat(4, 1fr); }
 @media (max-width: 860px) { .g3, .g4 { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 560px) { .g2, .g3, .g4 { grid-template-columns: 1fr; } }
@@ -308,3 +309,12 @@ td.rk { font-weight: 650; width: 56px; font-variant-numeric: tabular-nums; }
 .auth { max-width: 460px; margin: 10px auto; }
 .lv-grid { display: grid; gap: 8px; }
 .lv-grid > div { display: grid; grid-template-columns: 1fr 150px; gap: 10px; align-items: center; }
+
+/* Peringkat di ponsel: pertahankan #, Pemain, Elo, Fair play; kolom lain tetap ada di desktop. */
+@media (max-width: 560px) {
+  .table-wrap th:nth-child(3), .table-wrap td:nth-child(3),
+  .table-wrap th:nth-child(5), .table-wrap td:nth-child(5),
+  .table-wrap th:nth-child(7), .table-wrap td:nth-child(7) { display: none; }
+  .table-wrap th, .table-wrap td { padding-inline: 8px; }
+  .table-wrap td:nth-child(2) { white-space: normal; }  .table-wrap td:nth-child(2) .pill { display: none; }  td.rk { width: 36px; }  .table-wrap table { min-width: 0; }
+}
