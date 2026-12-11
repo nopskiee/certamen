@@ -40,6 +40,26 @@ SC.fairBadge = (f) => `<span class="fp-score ${SC.fairClass(f.score)}" title="Sk
 SC.tagPills = (tags) => tags.map((t) => `<span class="pill ${t.neg ? 'bad' : 'good'}">${esc(t.label)} · ${t.n}</span>`).join('');
 SC.sportChips = (sel, act, only) => `<div class="chips" role="group" aria-label="Pilih olahraga">${SC.meta.sports.filter((s) => !only || only.includes(s.key))
   .map((s) => `<button type="button" class="chip" data-act="${act}" data-sport="${s.key}" aria-pressed="${s.key === sel}">${SC.ico(s.key)}${esc(s.name)}</button>`).join('')}</div>`;
+// Ilustrasi atlet bergaya garis tangan multiwarna (asli, digenerate dari kerangka pose; jitter deterministik).
+SC.athletes = () => {
+  let seed = 7; const rnd = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296 - .5);
+  const poses = [ // tenis/badminton, sepak bola, basket; koordinat lokal 0–120 × 0–190
+    { dx: 14, dy: 26, parts: [[[50,34],[50,100]], [[50,42],[76,36],[94,18],[104,2]], [[50,44],[30,60],[22,80]], [[50,100],[34,130],[20,170]], [[50,100],[68,128],[88,162]]], head: [50,20], round: [[108,-6,12,7,-35]] },
+    { dx: 214, dy: 30, parts: [[[55,34],[50,100]], [[55,44],[30,52],[10,40]], [[55,44],[80,56],[96,70]], [[50,100],[48,135],[46,176]], [[50,100],[80,114],[104,138]]], head: [55,21], round: [[118,150,9,9,0]] },
+    { dx: 104, dy: 218, parts: [[[50,34],[52,98]], [[50,44],[74,64],[82,92]], [[50,44],[26,60],[14,46]], [[52,98],[30,128],[22,172]], [[52,98],[74,132],[82,174]]], head: [50,21], round: [[84,118,11,11,0]] },
+  ];
+  const ink = ['var(--ink1)', 'var(--ink2)', 'var(--ink3)', 'var(--ink4)'];
+  const J = (pts, dx, dy, off) => pts.map(([x, y], i) => { const n = pts[Math.min(i + 1, pts.length - 1)], pr = pts[Math.max(i - 1, 0)]; const vx = n[0] - pr[0], vy = n[1] - pr[1], l = Math.hypot(vx, vy) || 1; return [x + dx - vy / l * off + rnd() * 3.6, y + dy + vx / l * off + rnd() * 3.6]; });
+  const path = (q) => { let d = `M${q[0][0].toFixed(1)} ${q[0][1].toFixed(1)}`; for (let i = 1; i < q.length - 1; i++) d += `Q${q[i][0].toFixed(1)} ${q[i][1].toFixed(1)} ${((q[i][0] + q[i + 1][0]) / 2).toFixed(1)} ${((q[i][1] + q[i + 1][1]) / 2).toFixed(1)}`; const e = q[q.length - 1]; return d + `L${e[0].toFixed(1)} ${e[1].toFixed(1)}`; };
+  let out = '';
+  poses.forEach((P, pi) => {
+    P.parts.forEach((seg, si) => { [-3.5, 0, 3.5].forEach((off, k) => { out += `<path d="${path(J(seg, P.dx, P.dy, off * (si === 0 ? 1.7 : 1)))}" stroke="${ink[(k + si + pi) % 4]}"/>`; }); });
+    for (let k = 0; k < 3; k++) out += `<ellipse cx="${P.dx + P.head[0] + rnd() * 2}" cy="${P.dy + P.head[1] + rnd() * 2}" rx="${10 + k}" ry="${11 + k}" stroke="${ink[(k + pi) % 4]}"/>`;
+    P.round.forEach(([x, y, rx, ry, rot]) => { for (let k = 0; k < 2; k++) out += `<ellipse cx="${P.dx + x + rnd() * 2}" cy="${P.dy + y + rnd() * 2}" rx="${rx + k}" ry="${ry + k}" transform="rotate(${rot} ${P.dx + x} ${P.dy + y})" stroke="${ink[(k + 2 + pi) % 4]}"/>`; });
+    out += `<path d="M${P.dx - 6} ${P.dy + 178} q${60 + pi * 4} ${6} ${112} ${rnd() * 4}" stroke="${ink[pi % 4]}" opacity=".5"/>`;
+  });
+  return `<svg class="athletes" viewBox="0 0 400 410" preserveAspectRatio="xMidYMid meet" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">${out}</svg>`;
+};
 SC.courtLines = () => '<svg viewBox="0 0 200 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="#fff" stroke-width="1.4"><rect x="10" y="8" width="180" height="84" rx="3"/><path d="M100 8v84M10 30h180M10 70h180M55 30v40M145 30v40"/><circle cx="100" cy="50" r="9"/></svg>';
 SC.empty = (title, text, cta = '') => `<div class="empty"><b>${esc(title)}</b><p>${text}</p>${cta ? `<div style="margin-top:16px">${cta}</div>` : ''}</div>`;
 SC.defaultDate = () => (SC.meta.hour >= 21 ? addDays(SC.meta.today, 1) : SC.meta.today);
