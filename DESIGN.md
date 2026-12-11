@@ -26,3 +26,10 @@ Fokus: outline 3px `--accent-2`, offset 2px. Tautan lewati-ke-konten tersedia. N
 - Jangan menambah warna di luar token; tambahkan token di kedua tema.
 - Status memakai teks + warna, tidak pernah warna saja.
 - Ikon SVG satu keluarga (`.ico`), tanpa emoji dekoratif.
+
+## Anti-generik (tipografi dan gaya)
+- Geist Mono untuk semua label, angka, pil, tier, dan catatan sistem; Geist untuk teks dan judul.
+- Radius kecil (4-8px). Hanya tombol utama/sekunder dan nav yang pil.
+- Tanpa bayangan lembut, blur kaca, gradien kartu, atau latar tint berwarna pada status. Status = teks berwarna + garis tipis.
+- Nav aktif = garis bawah aksen. Chip aktif = terbalik (teks/latar). Oranye hanya untuk detail kecil.
+- Judul kedua pada hero memakai warna muted, bukan aksen.
