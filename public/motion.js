@@ -26,15 +26,14 @@
       });
     }
 
-    // Elemen lain: muncul berurutan ketika masuk layar (yang sudah terlihat langsung berjalan).
+    // Elemen lain: muncul berurutan setiap kali masuk layar, dari atas maupun bawah (yang sudah terlihat langsung berjalan).
     const items = gsap.utils.toArray(REVEAL);
     gsap.set(items, { opacity: 0, y: 18 });
-    ScrollTrigger.batch(items, {
-      start: 'top 92%', once: true,
-      onEnter: (els) => gsap.to(els, { opacity: 1, y: 0, duration: .6, stagger: .07, ease: 'power3.out', overwrite: true, clearProps: 'transform,opacity' }),
-    });
+    const show = (els) => gsap.to(els, { opacity: 1, y: 0, duration: .6, stagger: .07, ease: 'power3.out', overwrite: true });
+    const hide = (els) => gsap.set(els, { opacity: 0, y: 18, overwrite: true }); // diulang saat discroll naik lalu turun lagi
+    ScrollTrigger.batch(items, { start: 'top 92%', onEnter: show, onEnterBack: show, onLeave: hide, onLeaveBack: hide });
 
     // Batang bobot skor tumbuh dari kiri.
-    gsap.utils.toArray('.wbar .fill').forEach((f) => gsap.from(f, { scaleX: 0, transformOrigin: 'left center', duration: .9, ease: 'power3.out', scrollTrigger: { trigger: f, start: 'top 92%', once: true } }));
+    gsap.utils.toArray('.wbar .fill').forEach((f) => gsap.from(f, { scaleX: 0, transformOrigin: 'left center', duration: .9, ease: 'power3.out', scrollTrigger: { trigger: f, start: 'top 92%', end: 'bottom top', toggleActions: 'play reset play reset' } }));
   };
 })();
