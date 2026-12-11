@@ -175,6 +175,7 @@ SC.route = async () => {
     if (e.status === 401) { SC.me = null; SC.renderChrome(); SC.requireLogin(); return; }
     SC.view(SC.empty('Terjadi kesalahan', esc(e.message), '<button class="btn" data-act="reload">Coba lagi</button>'));
   }
+  if (token === SC.routeToken && SC.motion) SC.motion();
   $('#main').focus({ preventScroll: true });
 };
 SC.actions.reload = () => SC.route();
