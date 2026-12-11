@@ -1,0 +1,12 @@
+{
+  "name": "smartcourt",
+  "version": "1.0.0",
+  "description": "Smart Court & Sparring Matchmaker — pemesanan lapangan olahraga + pencari lawan sparring berbasis rating Elo, fair play, dan jarak.",
+  "main": "server.js",
+  "private": true,
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/api.test.js"
+  }
+}
