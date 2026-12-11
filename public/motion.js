@@ -13,7 +13,9 @@
     gsap.ticker.lagSmoothing(0);
   }
 
-  const REVEAL = '#main .page-head, #main .section, #main .venue, #main .mcard, #main .card.flat, #main .how li, #main table';
+  // Hanya beranda (halaman pemasaran). Halaman kerja (lapangan, laga, peringkat) dibuka puluhan kali sehari:
+  // konten harus langsung tampil, bukan menunggu animasi berurutan.
+  const REVEAL = '#main .hero ~ .section, #main .how li';
 
   SC.motion = () => {
     ScrollTrigger.getAll().forEach((t) => t.kill());
@@ -37,7 +39,7 @@
     // Elemen lain: muncul berurutan setiap kali masuk layar, dari atas maupun bawah (yang sudah terlihat langsung berjalan).
     const items = gsap.utils.toArray(REVEAL);
     gsap.set(items, { opacity: 0, y: 18 });
-    const show = (els) => gsap.to(els, { opacity: 1, y: 0, duration: .6, stagger: .07, ease: 'power3.out', overwrite: true });
+    const show = (els) => gsap.to(els, { opacity: 1, y: 0, duration: .5, stagger: .06, ease: 'power3.out', overwrite: true });
     const hide = (els) => gsap.set(els, { opacity: 0, y: 18, overwrite: true }); // diulang saat discroll naik lalu turun lagi
     ScrollTrigger.batch(items, { start: 'top 92%', onEnter: show, onEnterBack: show, onLeave: hide, onLeaveBack: hide });
 

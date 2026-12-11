@@ -102,7 +102,15 @@ SC.toast = (msg, bad = false) => {
   const box = $('#toasts');
   while (box.children.length >= 2) box.firstChild.remove();
   box.appendChild(t);
-  setTimeout(() => t.remove(), 3500);
+  // Timer berhenti saat disorot mouse atau tab disembunyikan, supaya pesan tidak hilang sebelum terbaca.
+  let left = 3500, start = 0, timer = 0;
+  const run = () => { clearTimeout(timer); start = Date.now(); timer = setTimeout(dismiss, left); };
+  const pause = () => { clearTimeout(timer); left -= Date.now() - start; };
+  const onVis = () => (document.hidden ? pause() : run());
+  function dismiss() { document.removeEventListener('visibilitychange', onVis); t.classList.add('out'); setTimeout(() => t.remove(), 160); }
+  t.addEventListener('mouseenter', pause); t.addEventListener('mouseleave', run);
+  document.addEventListener('visibilitychange', onVis);
+  run();
 };
 SC.modal = ({ title, body, actions = [], onOpen }) => {
   const prev = document.activeElement;
@@ -110,7 +118,11 @@ SC.modal = ({ title, body, actions = [], onOpen }) => {
   ov.className = 'overlay';
   ov.innerHTML = `<div class="modal" data-lenis-prevent role="dialog" aria-modal="true" aria-labelledby="m-title"><header><h2 id="m-title" style="font-size:1.3rem">${esc(title)}</h2><button class="x" type="button" aria-label="Tutup" data-close>&times;</button></header><div class="m-body">${body}</div><div class="err" id="m-err" role="alert"></div><footer></footer></div>`;
   const box = $('.modal', ov), foot = $('footer', ov);
-  const close = () => { ov.remove(); document.removeEventListener('keydown', onKey); if (prev && prev.focus) prev.focus(); };
+  const close = () => {
+    if (ov.classList.contains('closing')) return;
+    document.removeEventListener('keydown', onKey); if (prev && prev.focus) prev.focus();
+    ov.classList.add('closing'); setTimeout(() => ov.remove(), 140); // keluar lebih cepat dari masuk
+  };
   const setErr = (m) => { $('#m-err', ov).textContent = m || ''; };
   const ctx = { close, box, setErr };
   for (const a of actions) {

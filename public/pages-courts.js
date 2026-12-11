@@ -4,7 +4,7 @@
 // ===== Beranda =====
 SC.routes['/'] = async () => {
   const m = SC.meta, w = m.weights;
-  const sports = m.sports.map((s) => `<a class="card sport-tile" href="#/courts?sport=${s.key}">${SC.ico(s.key, 'xl')}<b>${esc(s.name)}</b></a>`).join('');
+  const sports = m.sports.map((s) => `<a class="card sport-tile" data-sport="${s.key}" href="#/courts?sport=${s.key}">${SC.ico(s.key, 'xl')}<b>${esc(s.name)}</b></a>`).join('');
   SC.view(`
   <section class="hero">
     <div>
@@ -26,8 +26,8 @@ SC.routes['/'] = async () => {
     <div style="max-width:640px">
       <div class="card"><div class="weights">
         <div class="wbar"><span>Skill (Elo)</span><div class="track"><div class="fill" style="width:${w.skill}%;background:var(--accent)"></div></div><b class="num">${w.skill}%</b></div>
-        <div class="wbar"><span>Fair play</span><div class="track"><div class="fill" style="width:${w.fair * 2}%;background:var(--good)"></div></div><b class="num">${w.fair}%</b></div>
-        <div class="wbar"><span>Jarak</span><div class="track"><div class="fill" style="width:${w.near * 1.5}%;background:var(--accent-2)"></div></div><b class="num">${w.near}%</b></div>
+        <div class="wbar"><span>Fair play</span><div class="track"><div class="fill" style="width:${w.fair}%;background:var(--good)"></div></div><b class="num">${w.fair}%</b></div>
+        <div class="wbar"><span>Jarak</span><div class="track"><div class="fill" style="width:${w.near}%;background:var(--accent-2)"></div></div><b class="num">${w.near}%</b></div>
       </div><p class="muted small" style="margin-top:16px">Lawan wajib punya waktu luang yang beririsan denganmu dan berada dalam radius yang kamu tentukan.</p></div>
     </div>
   </section>

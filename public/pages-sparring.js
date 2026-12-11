@@ -35,7 +35,7 @@ function spRenderShell() {
   const sp = sportOf(SP.sport);
   const rating = SC.me.ratings.find((r) => r.sport === SP.sport);
   const levelBox = rating
-    ? `<div class="pill acc" style="justify-self:start">${SC.ico(SP.sport)}${esc(sp.name)}: Elo <b class="num">${rating.elo}</b> · ${esc(rating.tier)} · ${rating.games} laga</div>`
+    ? `<div class="pill" style="justify-self:start">${SC.ico(SP.sport)}${esc(sp.name)}: Elo <b class="num">${rating.elo}</b> · ${esc(rating.tier)} · ${rating.games} laga</div>`
     : `<div class="card flat" style="padding:14px"><b>Atur levelmu di ${esc(sp.name)}</b><p class="muted small" style="margin:4px 0 10px">Level menentukan rating Elo awalmu.</p>
         <div class="chips">${SC.meta.levels.map((l) => `<button class="chip" type="button" data-act="sp-level" data-level="${l.key}" aria-pressed="false">${l.key[0].toUpperCase() + l.key.slice(1)} (${l.start})</button>`).join('')}</div></div>`;
   const gpsOpt = SC.loc && SC.loc.src === 'gps' ? '<option selected>Lokasi GPS</option>' : '';
