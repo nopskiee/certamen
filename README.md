@@ -1,8 +1,7 @@
 # Certamen - Court & Sparring Matchmaker
 
 Website full-stack untuk **booking lapangan olahraga** dan **mencari lawan sparring** berdasarkan
-rating Elo, riwayat fair play, dan lokasi terdekat. Multi olahraga (badminton, futsal, padel, tenis, basket),
-mode gelap & terang, UI berbahasa Indonesia.
+rating Elo, riwayat fair play, dan lokasi terdekat. Terdapat beberapa cabang olahraga (badminton, futsal, padel, tenis, basket).
 
 ## Menjalankan
 
