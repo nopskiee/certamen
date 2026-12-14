@@ -203,7 +203,7 @@ input[type="checkbox"], input[type="radio"] { width: auto; min-height: 0; accent
   .sport-tile:is(:hover, :focus-visible) .ico.xl { animation: 560ms var(--ease-out) both; }
   .sport-tile[data-sport="badminton"]:is(:hover, :focus-visible) .ico.xl { animation-name: ico-shuttle; }
   .sport-tile[data-sport="futsal"]:is(:hover, :focus-visible) .ico.xl { animation-name: ico-roll; animation-duration: 700ms; }
-  .sport-tile[data-sport="padel"]:is(:hover, :focus-visible) .ico.xl { animation-name: ico-swing; transform-origin: 85% 85%; }
+  .sport-tile[data-sport="padel"]:is(:hover, :focus-visible) .ico.xl { animation-name: ico-swing; transform-origin: 50% 92%; }
   .sport-tile[data-sport="tenis"]:is(:hover, :focus-visible) .ico.xl { animation-name: ico-spin-hop; animation-duration: 650ms; }
   .sport-tile[data-sport="basket"]:is(:hover, :focus-visible) .ico.xl { animation-name: ico-dribble; animation-duration: 620ms; transform-origin: 50% 100%; }
 }
@@ -371,3 +371,5 @@ td.rk { font-weight: 650; width: 56px; font-variant-numeric: tabular-nums; }
 .hero-art img.athletes { display: block; width: 100%; height: auto; max-height: 560px; object-fit: contain; }
 .hero-art .float, .hero-art svg.court { display: none; }
 [data-theme="dark"] .hero-art img.athletes { filter: brightness(1.35) saturate(1.15); }
+/* Judul beranda berbahasa Inggris lebih panjang: diperkecil agar tiap frasa muat satu baris. */
+.hero h1 { font-size: clamp(1.6rem, 4vw, 2.6rem); text-wrap: pretty; }

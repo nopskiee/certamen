@@ -8,7 +8,7 @@ SC.routes['/'] = async () => {
   SC.view(`
   <section class="hero">
     <div>
-      <h1>Main lebih sering.<br><span class="hl">Lawan yang pas.</span></h1>
+      <h1>The more games we play,<br>The more friends we make</h1>
       <p class="lead">Pesan lapangan olahraga favoritmu, lalu biarkan algoritma kami mencarikan lawan sparring dengan <b>rating Elo setara</b>, <b>riwayat fair play bersih</b>, dan <b>lokasi terdekat</b>.</p>
       <div class="cta"><a class="btn primary lg" href="#/sparring">Cari lawan sparring</a><a class="btn lg" href="#/courts">Pesan lapangan</a></div>
       <p class="stats"><b class="num">${m.stats.venues}</b> venue · <b class="num">${m.stats.courts}</b> lapangan · <b class="num">${m.stats.players}</b> pemain · <b class="num">${m.stats.open}</b> sparring terbuka</p>
